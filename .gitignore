@@ -12,6 +12,7 @@ venv/
 .env
 
 # DreamOS Specific (Data)
+*.log
 *.db
 *.db-journal
 DreamBox/
@@ -30,3 +31,4 @@ tests/journey_logs
 # OS
 .DS_Store
 Thumbs.db
+
