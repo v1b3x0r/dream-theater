@@ -1,3 +1,9 @@
+import sys
+
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
 import uvicorn
 import logging
 from fastapi import FastAPI, Response
@@ -70,4 +76,5 @@ else:
 
 if __name__ == "__main__":
     # 0.0.0.0 allows access from other devices in the local network (iPad/Phone)
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True, log_level="warning")
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=False, log_level="warning")
+
